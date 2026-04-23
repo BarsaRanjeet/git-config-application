@@ -1,25 +1,22 @@
+"""Entry point for the Git Config Application."""
+from __future__ import annotations
+
 import sys
 
-from PySide6.QtCore import QSize, Qt
-from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton
+from PySide6.QtWidgets import QApplication
+
+from ui import MainWindow
 
 
-# Subclass QMainWindow to customize your application's main window
-class MainWindow(QMainWindow):
-    def __init__(self):
-        super().__init__()
+def main() -> int:
+    app = QApplication(sys.argv)
+    app.setApplicationName("Git Config Application")
+    app.setOrganizationName("git-config-application")
 
-        self.setWindowTitle("My App")
-
-        button = QPushButton("Press Me!")
-
-        # Set the central widget of the Window.
-        self.setCentralWidget(button)
+    window = MainWindow()
+    window.show()
+    return app.exec()
 
 
-app = QApplication(sys.argv)
-
-window = MainWindow()
-window.show()
-
-app.exec()
+if __name__ == "__main__":
+    raise SystemExit(main())

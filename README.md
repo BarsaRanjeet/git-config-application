@@ -1,48 +1,66 @@
-You ship the needed .so libraries alongside your app.
+# Git Config Application
 
-Tools:
+A cross-platform desktop app (PySide6) for managing multiple Git identities
+and SSH keys per project folder. It generates `~/.gitconfig` include rules,
+per-profile `~/.gitconfig-<name>` files, and host aliases in `~/.ssh/config`
+so the right identity and SSH key are used automatically based on the folder
+a repository lives in.
 
-linuxdeployqt
-AppImage
+## Features
 
-Typical flow:
+- **Keys tab** — Scans `~/.ssh/` for private keys (ignoring `*.pub`), lets you
+  view/copy a public key, import an existing key, or generate a new one with
+  `ssh-keygen`.
+- **Profiles tab** — Create named Git identities (`user.name`, `user.email`)
+  and attach an SSH key to each one.
+- **Folder Mapping tab** — Map folders on disk to a profile. Also detects the
+  active profile for the current repo and can rewrite an `origin` remote URL
+  to use the correct SSH host alias.
+- **Apply configuration** (File → Apply, `Ctrl+S`) safely merges changes into
+  `~/.gitconfig` and `~/.ssh/config`: only the block between the app markers
+  is rewritten, so any hand-authored entries are preserved.
 
-linuxdeployqt your_app -appimage
+## Install
 
-✔ Pros:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-Works on most Linux systems
-No manual install required
+## Run
 
-✖ Cons:
+```bash
+python main.py
+```
 
-Larger binary
-Slight complexity in setup
+## Generated files
 
-So the rule is:
+- `~/.git_profiles.json` — profiles + folder mappings (paths only, no keys).
+- `~/.gitconfig-<profile>` — per-profile `[user]` block.
+- `~/.gitconfig` — gains a managed block of `[includeIf "gitdir:<folder>/"]`
+  entries between:
 
-If you ship a PySide6 desktop app on Linux, you must handle Qt/XCB dependencies yourself.
+  ```
+  # >>> git-config-application >>>
+  ...
+  # <<< git-config-application <<<
+  ```
+- `~/.ssh/config` — gains matching `Host github-<key_name>` blocks inside its
+  own managed markers.
 
-What your PySide6 app actually depends on
+## Project layout
 
-Even if your Python code is fine, the binary layer (Qt) still needs:
+```
+models/      Dataclasses: SSHKey, Profile, FolderMapping
+services/    StorageService, SSHService, GitService
+ui/          MainWindow, tabs and dialogs (PySide6)
+main.py      Entry point
+```
 
-libxcb-cursor
-libxkbcommon-x11
-other libxcb-* libs
+## Notes
 
-These are not bundled by PySide6 or PyInstaller by default.
-
-Best distribution approaches (for PySide6)
-✅ 1. PyInstaller + system dependency requirement (quick but fragile)
-
-You build:
-
-pyinstaller main.py --onefile
-
-Then tell users:
-
-sudo apt install libxcb-cursor0
-
-✔ Fast to set up
-✖ Not reliable for clients (they will hit errors)
+- The app never stores private key material — only file paths.
+- On Linux the `ssh-keygen` binary must be available on `PATH`.
+- On the first run the generated SSH/Git config blocks are appended at the
+  bottom of existing files; subsequent runs replace the managed block in place.
