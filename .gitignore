@@ -1,0 +1,90 @@
+# -------------------------------------------------------------------
+# Python
+# -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Coverage / test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+.pytest_cache/
+.tox/
+.nox/
+coverage.xml
+*.cover
+nosetests.xml
+
+# Type checker caches
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# -------------------------------------------------------------------
+# PyInstaller / packaging output
+# -------------------------------------------------------------------
+*.spec
+*.manifest
+
+# -------------------------------------------------------------------
+# Editors / IDEs
+# -------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# -------------------------------------------------------------------
+# Qt / PySide6 generated files
+# -------------------------------------------------------------------
+*.qmlc
+*.jsc
+*.pyc
+*.qrc.py
+*_ui.py
+*_rc.py
+.qmake.cache
+.qmake.stash
+
+# -------------------------------------------------------------------
+# Project-specific
+# -------------------------------------------------------------------
+# Local app state — contains the user's profiles/mappings, should never
+# be committed (lives in $HOME anyway, but guard against stray copies).
+.git_profiles.json
+git_profiles.json
+
+# Any generated icon intermediates
+assets/app_icon_raw.png
+
+# Local notes / scratch
+*.local
+scratch/
+TODO.local.md

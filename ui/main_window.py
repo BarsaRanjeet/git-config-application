@@ -1,7 +1,9 @@
 """Top-level application window."""
 from __future__ import annotations
 
-from PySide6.QtGui import QAction
+from pathlib import Path
+
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (
     QMainWindow,
     QMessageBox,
@@ -15,6 +17,8 @@ from .folders_tab import FoldersTab
 from .keys_tab import KeysTab
 from .profiles_tab import ProfilesTab
 
+APP_ICON_PATH = Path(__file__).resolve().parent.parent / "assets" / "app_icon.png"
+
 
 class MainWindow(QMainWindow):
     """Main window hosting the Keys / Profiles / Folder Mapping tabs."""
@@ -23,6 +27,8 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("Git Config Application")
         self.resize(900, 560)
+        if APP_ICON_PATH.exists():
+            self.setWindowIcon(QIcon(str(APP_ICON_PATH)))
 
         self._storage = StorageService()
         self._ssh = SSHService()
@@ -115,12 +121,21 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage("Configuration applied.", 5000)
 
     def _about(self) -> None:
-        QMessageBox.about(
-            self,
-            "About Git Config Application",
-            (
-                "Git Config Application\n"
-                "Manage multiple Git identities, SSH keys and\n"
-                "folder-based Git configuration using includeIf."
-            ),
+        from PySide6.QtCore import Qt
+        from PySide6.QtGui import QPixmap
+
+        box = QMessageBox(self)
+        box.setWindowTitle("About Git Config Application")
+        box.setText(
+            "<b>Git Config Application</b><br>"
+            "Manage multiple Git identities, SSH keys and<br>"
+            "folder-based Git configuration using <code>includeIf</code>."
         )
+        if APP_ICON_PATH.exists():
+            pixmap = QPixmap(str(APP_ICON_PATH)).scaled(
+                96, 96, Qt.KeepAspectRatio, Qt.SmoothTransformation
+            )
+            box.setIconPixmap(pixmap)
+        else:
+            box.setIcon(QMessageBox.Information)
+        box.exec()
